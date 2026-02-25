@@ -7,14 +7,8 @@ import { normalizeName } from "@/lib/normalize";
 type Player = { id: number; name: string; positions: string };
 type Row = Player & { score: string };
 
-const STEP = 0.25;
 const MIN = 1.0;
 const MAX = 5.0;
-
-function isValidStep(value: number): boolean {
-  const scaled = Math.round(value / STEP);
-  return Math.abs(value - scaled * STEP) < 1e-9;
-}
 
 export default function Page() {
   const [title, setTitle] = useState("Avaliação");
@@ -81,8 +75,8 @@ export default function Page() {
     for (const r of rows) {
       if (r.score === "") continue;
       const n = Number(r.score);
-      if (Number.isNaN(n) || n < MIN || n > MAX || !isValidStep(n)) {
-        return setStatus(`Nota inválida em "${r.name}". Use 1,00 a 5,00 de 0,25 em 0,25.`);
+     if (Number.isNaN(n) || n < MIN || n > MAX) {
+        return setStatus(`Nota inválida em "${r.name}". Use 1,00 a 5,00`);
       }
     }
 
@@ -128,7 +122,7 @@ export default function Page() {
     <main style={{ maxWidth: 720, margin: "24px auto", padding: 16, fontFamily: "system-ui" }}>
       <h1 style={{ marginBottom: 4 }}>{title}</h1>
       <p style={{ marginTop: 0, opacity: 0.8 }}>
-        Dê notas de <b>1,00</b> a <b>5,00</b> (de <b>0,25</b> em <b>0,25</b>).
+        Dê notas de <b>1,00</b> a <b>5,00</b>.
       </p>
 
       <label style={{ display: "block", marginBottom: 14 }}>
