@@ -168,7 +168,6 @@ export default function Page() {
           >
             <div>
               <div style={{ fontWeight: 600 }}>{r.name}</div>
-              <div style={{ fontSize: 12, opacity: 0.75 }}>{r.positions}</div>
             </div>
 
             <input
